@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EXPIM · Управленческая аналитика</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">EXPIM <span>управленческая аналитика</span></div>
+  <div class="period">
+    <div class="presets" id="presets">
+      <button data-preset="all" class="active">Всё время</button>
+      <button data-preset="month">Этот месяц</button>
+      <button data-preset="prev">Прошлый месяц</button>
+      <button data-preset="7d">7 дней</button>
+    </div>
+    <label>с <input type="date" id="from"></label>
+    <label>по <input type="date" id="to"></label>
+  </div>
+  <div class="actions">
+    <button class="btn" id="btnSync" title="Повторная загрузка из имитации API Ozon и WB (идемпотентна)">⟳ Загрузить из API</button>
+    <button class="btn primary" id="btnAdd">+ Операция</button>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="summary" class="active">Сводка</button>
+  <button data-tab="sales">Продажи</button>
+  <button data-tab="purchases">Поступления</button>
+  <button data-tab="stock">Остатки</button>
+  <button data-tab="integrations">Интеграции</button>
+</nav>
+
+<main>
+  <div id="warnings"></div>
+
+  <section data-view="summary" class="view active">
+    <div class="kpis" id="kpis"></div>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="card-h"><h2>Как сложилась прибыль</h2><span class="hint">клик по строке — операции</span></div>
+        <div id="waterfall"></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2>Где самые высокие расходы</h2>
+          <div class="seg" id="esMode"><button data-mode="mp" class="active">по площадкам</button><button data-mode="product">по товарам</button></div></div>
+        <div id="expenseStructure"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>Какие товары приносят прибыль</h2><span class="hint">ячейка «товар × площадка» раскрывает расчёт</span></div>
+      <div id="productTable"></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="card-h"><h2>Площадки</h2></div>
+        <div id="mpTable"></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2>Деньги в товарных остатках</h2><span class="hint">на конец периода, по FIFO</span></div>
+        <div id="stockMini"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>Динамика по дням</h2><span class="legend"><i class="sw rev"></i>выручка <i class="sw prof"></i>прибыль</span></div>
+      <div id="daily"></div>
+    </div>
+  </section>
+
+  <section data-view="sales" class="view">
+    <div class="card">
+      <div class="card-h"><h2>Продажи за период</h2><span class="hint">строка раскрывает списание партий FIFO и расходы</span></div>
+      <div id="salesTable"></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><h2>Возвраты</h2></div>
+      <div id="returnsTable"></div>
+    </div>
+  </section>
+
+  <section data-view="purchases" class="view">
+    <div class="card">
+      <div class="card-h"><h2>Поступления (партии)</h2><span class="hint">каждая строка — партия для FIFO</span></div>
+      <div id="purchasesTable"></div>
+    </div>
+  </section>
+
+  <section data-view="stock" class="view">
+    <div class="card">
+      <div class="card-h"><h2>Остатки на конец периода</h2></div>
+      <div id="stockTable"></div>
+    </div>
+  </section>
+
+  <section data-view="integrations" class="view">
+    <div class="card">
+      <div class="card-h"><h2>Загрузки из API маркетплейсов</h2><span class="hint">имитация ответов Ozon / WB из data/mock_api</span></div>
+      <div id="runsTable"></div>
+      <p class="muted">Повторная загрузка не создаёт дублей: операции сопоставляются по внешнему ID, а изменённые задним числом —
+        обновляются по хешу содержимого, после чего FIFO пересчитывается.</p>
+      <button class="btn danger" id="btnReset">Сбросить базу к тестовым данным</button>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-box">
+    <button class="modal-x" id="modalClose">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "_comment": "Имитация WB Statistics API (упрощённо: /api/v5/supplier/reportDetailByPeriod)",
+  "rows": [
+    {"rrd_id": 9000001, "srid": "wb-srid-0001", "nm_id": 2001, "sa_name": "A-001",
+     "doc_type_name": "Продажа", "quantity": 1, "retail_price_withdisc_rub": 1500.0,
+     "ppvz_sales_commission": 150.0, "delivery_rub": 50.0, "sale_dt": "2026-12-06T11:05:00"}
+  ]
+}

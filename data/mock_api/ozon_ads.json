@@ -1,0 +1,7 @@
+{
+  "_comment": "Имитация Ozon Performance API: статистика расходов на рекламу по SKU за день",
+  "rows": [
+    {"date": "2026-12-05", "sku": 1001, "campaign_id": 77001, "spend": 150.0},
+    {"date": "2026-12-07", "sku": 1002, "campaign_id": 77002, "spend": 80.0}
+  ]
+}

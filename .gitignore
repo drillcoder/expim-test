@@ -1,0 +1,4 @@
+node_modules/
+expim.sqlite3
+.idea/
+.claude/

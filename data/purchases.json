@@ -1,0 +1,8 @@
+[
+  {"external_id": "PO-1", "doc_date": "2026-12-01", "doc_no": "ПТ-1", "supplier": "Поставщик 1",
+   "items": [{"sku": "A-001", "qty": 1, "unit_cost": 800}]},
+  {"external_id": "PO-2", "doc_date": "2026-12-03", "doc_no": "ПТ-2", "supplier": "Поставщик 1",
+   "items": [{"sku": "A-001", "qty": 3, "unit_cost": 1000}]},
+  {"external_id": "PO-3", "doc_date": "2026-12-04", "doc_no": "ПТ-3", "supplier": "Поставщик 2",
+   "items": [{"sku": "B-001", "qty": 5, "unit_cost": 600}]}
+]
